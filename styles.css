@@ -1,0 +1,356 @@
+/* =====================================================================
+PALETA DE COLORES BASADA EN EL LOGO "MI YESSENIA":
+
+Azul Marino: #000070 / #0a1f7a (RESTAURANT PICANTERIA)
+
+Rojo Vibrante: #e60000 / #b80000 (Mi Yessenia y borde)
+
+Celeste Olas: #0099ff
+
+Blanco: #ffffff
+===================================================================== */
+:root {
+--ocean-dark: #000070;
+--ocean-mid: #0a1f7a;
+--sea-blue: #0099ff;
+--wine: #e60000;
+--wine-dark: #b80000;
+--wine-soft: #f9e6e6;
+--white: #f1f3f6;       
+--white-pure: #eef0f4;   
+--bg-page: #e5e9f0;     
+--bg-outer: #d7dde8;
+}
+
+/* =====================================================================
+ESTILOS GENERALES Y UTILIDADES DE MARCA
+===================================================================== */
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--bg-page);
+color: #1e293b;
+}
+
+/* Sobrescribe el blanco puro de Bootstrap por el blanco opaco */
+.bg-white,
+.card,
+.modal-content {
+background-color: var(--white) !important;
+}
+
+.bg-light {
+background-color: var(--bg-page) !important;
+}
+
+.bg-ocean {
+background-color: var(--ocean-dark) !important;
+}
+
+.bg-ocean {
+background-color: var(--ocean-dark) !important;
+}
+
+.bg-ocean-soft {
+background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.text-ocean {
+color: var(--ocean-dark) !important;
+}
+
+.bg-wine {
+background-color: var(--wine) !important;
+}
+
+.text-wine {
+color: var(--wine) !important;
+}
+
+.btn-ocean {
+background-color: var(--ocean-dark);
+border-color: var(--ocean-dark);
+color: var(--white);
+}
+
+.btn-ocean:hover,
+.btn-ocean:focus {
+background-color: var(--ocean-mid);
+border-color: var(--ocean-mid);
+color: var(--white);
+}
+
+.btn-outline-ocean {
+border: 1px solid var(--ocean-dark);
+color: var(--ocean-dark);
+background-color: var(--white);
+}
+
+.btn-outline-ocean:hover {
+background-color: var(--ocean-dark);
+color: var(--white);
+}
+
+.btn-wine {
+background-color: var(--wine);
+border-color: var(--wine);
+color: var(--white);
+}
+
+.btn-wine:hover,
+.btn-wine:focus {
+background-color: var(--wine-dark);
+border-color: var(--wine-dark);
+color: var(--white);
+}
+
+.fw-extrabold {
+font-weight: 800;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+/* =====================================================================
+LOGO Y CABECERAS (Login, Admin y Comandera)
+===================================================================== */
+.brand-badge {
+width: 48px;
+height: 48px;
+background-color: var(--white);
+border: 2px solid var(--wine);
+padding: 2px;
+overflow: hidden;
+}
+
+.brand-icon {
+width: 44px;
+height: 44px;
+background-color: var(--white);
+border: 2px solid var(--wine);
+padding: 2px;
+overflow: hidden;
+}
+
+.brand-logo-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 50%;
+}
+
+/* =====================================================================
+PANTALLA DE LOGIN (login.html)
+===================================================================== */
+.login-wrapper {
+min-height: 100vh;
+background: linear-gradient(135deg, var(--ocean-dark) 0%, #0a2d8f 55%, var(--wine-dark) 100%);
+}
+
+.login-card {
+width: 100%;
+max-width: 410px;
+}
+
+.login-header {
+background-color: var(--ocean-dark);
+border-bottom: 4px solid var(--wine);
+}
+
+.login-logo-wrapper {
+width: 86px;
+height: 86px;
+background-color: var(--white);
+border: 3px solid var(--wine);
+padding: 3px;
+box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================================
+PANEL ADMINISTRADOR (admin.html)
+===================================================================== */
+.nav-tab-btn {
+color: rgba(255, 255, 255, 0.75);
+background-color: rgba(255, 255, 255, 0.08);
+white-space: nowrap;
+}
+
+.nav-tab-btn:hover {
+color: var(--white);
+background-color: rgba(255, 255, 255, 0.16);
+}
+
+.nav-tab-btn.active-tab {
+color: var(--ocean-dark);
+background-color: var(--white);
+}
+
+.kpi-card {
+border-left: 4px solid var(--ocean-dark) !important;
+}
+
+.cat-badge {
+background-color: #e8eefc;
+color: var(--ocean-dark);
+font-weight: 700;
+}
+
+.order-card {
+cursor: pointer;
+transition: transform 0.15s ease, box-shadow 0.15s ease;
+border-left: 4px solid var(--wine) !important;
+}
+
+.order-card:hover {
+transform: translateY(-2px);
+}
+
+/* =====================================================================
+COMANDERA DIGITAL DEL MESERO (index.html)
+===================================================================== */
+.app-shell {
+max-width: 480px;
+}
+
+.placeholder-light::placeholder {
+color: rgba(255, 255, 255, 0.65);
+}
+
+.status-dot,
+.dot {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+display: inline-block;
+}
+
+.active-nav-btn {
+background-color: var(--white) !important;
+color: var(--ocean-dark) !important;
+}
+
+.sticky-filter {
+position: sticky;
+top: 112px;
+z-index: 1020;
+}
+
+.pb-menu {
+padding-bottom: 110px;
+}
+
+.empty-icon {
+width: 72px;
+height: 72px;
+}
+
+.product-card {
+border: 1px solid #e2e8f0;
+border-radius: 16px;
+transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.product-card.in-cart {
+border-color: var(--wine);
+border-width: 2px;
+}
+
+.product-icon-box {
+width: 48px;
+height: 48px;
+border-radius: 14px;
+flex-shrink: 0;
+}
+
+.product-icon-box.food {
+background-color: #e8eefc;
+color: var(--ocean-dark);
+}
+
+.product-icon-box.drink {
+background-color: #e6f5ff;
+color: var(--sea-blue);
+}
+
+.add-btn {
+width: 38px;
+height: 38px;
+border-radius: 12px;
+position: relative;
+}
+
+.qty-badge {
+position: absolute;
+top: -7px;
+right: -7px;
+min-width: 20px;
+height: 20px;
+font-size: 0.7rem;
+border: 2px solid var(--white);
+}
+
+.history-card {
+border-radius: 16px;
+border-left: 4px solid var(--ocean-dark) !important;
+}
+
+.floating-bar {
+max-width: 480px;
+z-index: 1030;
+}
+
+.cart-badge {
+width: 42px;
+height: 42px;
+font-size: 1.05rem;
+}
+
+@keyframes pop {
+0% { transform: scale(1); }
+50% { transform: scale(1.22); }
+100% { transform: scale(1); }
+}
+
+.animate-pop {
+animation: pop 0.25s ease;
+}
+
+/* =====================================================================
+PLANO DE MESAS (Compartido entre Admin y Comandera)
+===================================================================== */
+.table-tile {
+width: 100%;
+min-height: 68px;
+border-radius: 14px;
+border: 2px solid #cbd5e1;
+background-color: var(--white);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 6px;
+transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.table-tile:hover {
+transform: translateY(-2px);
+}
+
+.table-tile.free {
+border-color: #cbd5e1;
+}
+
+.table-tile.occupied {
+background-color: var(--wine-soft);
+border-color: var(--wine);
+}
+
+.table-tile.selected {
+border-color: var(--ocean-dark);
+box-shadow: 0 0 0 3px rgba(0, 0, 112, 0.18);
+}

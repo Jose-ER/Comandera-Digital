@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión | Restaurant Mi Yessenia</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Estilos compartidos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Contenedor principal centrado con fondo degradado Azul Marino / Rojo -->
+  <section class="login-wrapper d-flex align-items-center justify-content-center p-3">
+    <div class="card login-card border-0 shadow-lg rounded-4 overflow-hidden">
+
+      <!-- Cabecera del Login en Azul Marino con borde inferior Rojo -->
+      <div class="login-header text-white text-center p-4">
+        <div class="login-logo-wrapper mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+          <img
+            src="img/logo.jpeg"
+            alt="Logo Restaurant Mi Yessenia"
+            class="brand-logo-img"
+            onerror="this.src='https://placehold.co/100x100/ffffff/e60000?text=MY'"
+          />
+        </div>
+        <span class="badge bg-wine text-uppercase px-3 py-1 mb-2 fw-bold">Acceso al Sistema</span>
+        <h2 class="h4 fw-bold mb-1">Restaurant Mi Yessenia</h2>
+        <p class="small text-white-50 mb-0">Administrador y Meseros · Picantería</p>
+      </div>
+
+      <!-- Formulario de Inicio de Sesión -->
+      <div class="card-body p-4 bg-white">
+        <!-- Nota: Con Spring Boot puedes usar action="/login" method="POST" o fetch() -->
+        <form id="login-form" onsubmit="iniciarSesion(event)">
+          <!-- Campo de usuario -->
+          <div class="mb-3">
+            <label for="login-user" class="form-label small fw-bold text-ocean">Usuario</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 text-muted">
+                <i class="fa-solid fa-user"></i>
+              </span>
+              <input
+                type="text"
+                id="login-user"
+                name="username"
+                class="form-control border-start-0 bg-light"
+                placeholder="admin"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Campo de contraseña -->
+          <div class="mb-3">
+            <label for="login-pass" class="form-label small fw-bold text-ocean">Contraseña</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 text-muted">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input
+                type="password"
+                id="login-pass"
+                name="password"
+                class="form-control border-start-0 border-end-0 bg-light"
+                placeholder="••••••"
+                required
+              />
+              <button type="button" class="btn btn-light border border-start-0 text-muted" onclick="togglePassword()">
+                <i id="eye-icon" class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mensaje de error si las credenciales son incorrectas -->
+          <div id="login-error" class="alert alert-danger py-2 px-3 small fw-semibold d-none" role="alert">
+            <i class="fa-solid fa-circle-exclamation me-1"></i>
+            Usuario o contraseña incorrectos.
+          </div>
+
+          <!-- Botón de ingreso -->
+          <button type="submit" class="btn btn-wine w-100 py-2.5 fw-bold rounded-3 shadow-sm mt-2">
+            <i class="fa-solid fa-right-to-bracket me-2"></i>Ingresar al Sistema
+          </button>
+
+          <!-- Credenciales de prueba visibles para el prototipo -->
+          <div class="mt-3 p-2 rounded-3 bg-light border text-center">
+            <small class="text-muted d-block">
+              Admin: <strong>admin</strong> / <strong>1234</strong>
+            </small>
+            <small class="text-muted d-block">
+              Mesero: <strong>mesero</strong> / <strong>1234</strong>
+            </small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lógica separada del Login -->
+  <script src="login.js"></script>
+</body>
+</html>

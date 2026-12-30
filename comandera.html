@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Comandera Digital | Restaurant Mi Yessenia</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Estilos unificados del proyecto -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Contenedor principal centrado tipo App móvil en pantallas grandes -->
+  <div id="app" class="app-shell mx-auto d-flex flex-column min-vh-100 bg-light shadow-lg position-relative">
+
+    <!-- Contenedor de notificaciones Toast -->
+    <div id="toast-container" class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1090; width: 92%; max-width: 420px;"></div>
+
+    <!-- =====================================================================
+         CABECERA SUPERIOR (Azul Marino con acentos Rojo Vino y Blanco)
+         ===================================================================== -->
+    <header class="sticky-top bg-ocean text-white shadow">
+      <div class="px-3 pt-3 pb-2 d-flex align-items-center justify-content-between gap-2">
+        <!-- Marca, logo y selector rápido de mesa -->
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <div class="brand-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+            <img
+              src="img/logo.jpeg"
+              alt="Logo Restaurant Mi Yessenia"
+              class="brand-logo-img"
+              onerror="this.src='https://placehold.co/100x100/ffffff/e60000?text=MY'"
+            />
+          </div>
+          <div class="min-w-0">
+            <div class="d-flex align-items-center gap-1">
+              <small class="text-white-50 text-uppercase fw-semibold lh-1 text-truncate" style="font-size: 0.65rem;">Restaurant Mi Yessenia</small>
+              <span id="table-status-dot" class="status-dot bg-success flex-shrink-0"></span>
+            </div>
+            <button type="button" id="open-table-modal-btn" class="btn btn-link text-white text-decoration-none p-0 fw-bold fs-6 d-flex align-items-center gap-1">
+              <span id="selected-table-label" class="text-truncate">Mesa 1</span>
+              <i class="fa-solid fa-chevron-down small text-white-50"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector de vista: Menú / Comandas -->
+        <div class="btn-group bg-ocean-soft p-1 rounded-3 flex-shrink-0" role="group">
+          <button id="nav-menu-btn" type="button" onclick="cambiarVista('menu')" class="btn btn-sm fw-bold rounded-2 active-nav-btn">
+            Menú
+          </button>
+          <button id="nav-history-btn" type="button" onclick="cambiarVista('history')" class="btn btn-sm fw-bold rounded-2 text-white-50 d-flex align-items-center gap-1">
+            <span>Comandas</span>
+            <span id="history-count-badge" class="badge bg-wine rounded-pill d-none">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de nombre del cliente y botón de mapa de mesas -->
+      <div id="customer-bar" class="px-3 pb-3 d-flex align-items-center gap-2">
+        <div class="input-group input-group-sm flex-grow-1">
+          <span class="input-group-text bg-ocean-soft border-0 text-white-50">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <input
+            id="customer-name-input"
+            type="text"
+            class="form-control bg-ocean-soft border-0 text-white placeholder-light"
+            placeholder="Nombre del cliente (opcional)"
+          />
+        </div>
+        <button type="button" onclick="abrirModalMesas()" class="btn btn-sm btn-wine fw-bold flex-shrink-0 rounded-2 px-3">
+          <i class="fa-solid fa-table-cells-large me-1"></i>Mesas
+        </button>
+        <button type="button" onclick="cerrarSesionMesero()" class="btn btn-sm btn-outline-light fw-semibold flex-shrink-0 rounded-2 px-2" title="Cerrar sesión">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         VISTA 1: MENÚ (Platos Marinos y Bebidas Heladas)
+         ===================================================================== -->
+    <main id="view-menu" class="flex-grow-1 d-flex flex-column pb-menu">
+      <!-- Buscador y filtros por categoría -->
+      <div class="sticky-filter bg-white border-bottom px-3 py-2">
+        <div class="input-group input-group-sm mb-2">
+          <span class="input-group-text bg-light border-end-0 text-muted">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            class="form-control bg-light border-start-0 border-end-0"
+            placeholder="Buscar plato o bebida..."
+          />
+          <button id="clear-search-btn" type="button" onclick="limpiarBusqueda()" class="btn btn-light border border-start-0 text-muted d-none">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Botones de categoría -->
+        <div class="d-flex gap-2 overflow-auto no-scrollbar pb-1">
+          <button data-cat="todos" type="button" onclick="seleccionarCategoria('todos')" class="cat-tab btn btn-sm rounded-pill fw-bold flex-shrink-0 btn-ocean">
+            Todos
+          </button>
+          <button data-cat="marinos" type="button" onclick="seleccionarCategoria('marinos')" class="cat-tab btn btn-sm rounded-pill fw-bold flex-shrink-0 btn-outline-ocean">
+            🐟 Platos Marinos
+          </button>
+          <button data-cat="bebidas" type="button" onclick="seleccionarCategoria('bebidas')" class="cat-tab btn btn-sm rounded-pill fw-bold flex-shrink-0 btn-outline-ocean">
+            🧊 Bebidas Heladas
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de productos renderizada por JavaScript -->
+      <div id="menu-list" class="p-3 d-flex flex-column gap-2"></div>
+
+      <!-- Estado vacío si no hay resultados de búsqueda -->
+      <div id="empty-search" class="d-none text-center px-4 py-5 my-4">
+        <div class="empty-icon mx-auto mb-3 rounded-4 d-flex align-items-center justify-content-center bg-white border">
+          <i class="fa-solid fa-utensils fs-3 text-muted"></i>
+        </div>
+        <h6 class="fw-bold text-ocean mb-1">No encontramos ese producto</h6>
+        <p class="small text-muted mb-3">Intenta buscar con otro nombre o cambia la categoría.</p>
+        <button type="button" onclick="limpiarBusqueda(); seleccionarCategoria('todos');" class="btn btn-sm btn-wine fw-bold px-3 rounded-3">
+          Ver todo el menú
+        </button>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         VISTA 2: HISTORIAL DE COMANDAS ENVIADAS
+         ===================================================================== -->
+    <main id="view-history" class="d-none flex-grow-1 flex-column pb-4">
+      <div class="px-3 pt-3 pb-2">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <h2 class="h6 fw-bold text-ocean mb-0">
+            <i class="fa-solid fa-receipt text-wine me-2"></i>Comandas Enviadas
+          </h2>
+          <button type="button" onclick="limpiarHistorial()" id="clear-history-btn" class="btn btn-link btn-sm text-danger text-decoration-none fw-semibold p-0">
+            Limpiar todo
+          </button>
+        </div>
+
+        <!-- Filtro por mesa -->
+        <div id="history-filter-bar" class="d-flex gap-2 overflow-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Lista de comandas enviadas -->
+      <div id="history-list" class="px-3 d-flex flex-column gap-3 mt-1"></div>
+
+      <!-- Estado vacío de comandas -->
+      <div id="empty-history" class="text-center px-4 py-5 my-4">
+        <div class="empty-icon mx-auto mb-3 rounded-4 d-flex align-items-center justify-content-center bg-white border">
+          <i class="fa-solid fa-clipboard-list fs-3 text-wine"></i>
+        </div>
+        <h6 class="fw-bold text-ocean mb-1">Aún no hay comandas enviadas</h6>
+        <p class="small text-muted mb-3">Selecciona platos y bebidas en el menú y envíalos a cocina y bar.</p>
+        <button type="button" onclick="cambiarVista('menu')" class="btn btn-sm btn-ocean fw-bold px-4 rounded-3">
+          Ir al Menú
+        </button>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         BARRA FLOTANTE INFERIOR (Resumen rápido del pedido actual)
+         ===================================================================== -->
+    <div id="floating-order-bar" class="floating-bar position-fixed bottom-0 start-50 translate-middle-x w-100 p-3">
+      <button
+        type="button"
+        onclick="abrirModalPedido()"
+        id="ver-pedido-btn"
+        class="btn btn-ocean w-100 rounded-4 p-2 p-sm-3 shadow-lg d-flex align-items-center justify-content-between"
+      >
+        <div class="d-flex align-items-center gap-3">
+          <div id="cart-badge-container" class="cart-badge rounded-3 bg-wine text-white fw-extrabold d-flex align-items-center justify-content-center">
+            <span id="cart-total-items">0</span>
+          </div>
+          <div class="text-start">
+            <small id="bar-table-label" class="d-block text-white-50 lh-1">Mesa 1</small>
+            <span id="cart-total-price" class="fs-5 fw-extrabold lh-sm">S/ 0.00</span>
+          </div>
+        </div>
+        <div class="px-3 py-2 rounded-3 fw-bold small d-flex align-items-center gap-2 text-white" style="background-color: rgba(255, 255, 255, 0.16);">
+          <span>Ver Pedido</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       MODAL: SELECTOR DE MESAS (Plano escalonado de 3 columnas / 10 mesas)
+       ===================================================================== -->
+  <div class="modal fade" id="tableModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header bg-ocean text-white rounded-top-4">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">Seleccionar Mesa</h5>
+            <small class="text-white-50">Elige una mesa o pedido para llevar</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-3">
+          <!-- Leyenda -->
+          <div class="d-flex align-items-center gap-4 small fw-semibold bg-light px-3 py-2 rounded-3 border mb-3">
+            <span class="d-flex align-items-center gap-1"><span class="status-dot bg-success"></span> Libre</span>
+            <span class="d-flex align-items-center gap-1"><span class="status-dot bg-wine"></span> Ocupada / Con pedido</span>
+          </div>
+          <!-- Plano de mesas -->
+          <div id="tables-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: RESUMEN DEL PEDIDO ACTUAL (COMANDA)
+       ===================================================================== -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header bg-ocean text-white rounded-top-4">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h5 class="modal-title fw-bold mb-0">Pedido Actual</h5>
+              <span id="modal-table-chip" class="badge bg-wine rounded-pill">Mesa 1</span>
+            </div>
+            <small id="modal-customer-label" class="text-white-50">Sin nombre de cliente</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div id="order-items-container" class="modal-body bg-light p-3 d-flex flex-column gap-2"></div>
+
+        <div class="modal-footer bg-white d-block rounded-bottom-4 p-3">
+          <!-- Prioridad -->
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <small class="fw-bold text-ocean flex-shrink-0">Prioridad:</small>
+            <button type="button" onclick="setPrioridad('Normal')" id="prio-normal" class="btn btn-sm flex-grow-1 fw-bold btn-ocean">Normal</button>
+            <button type="button" onclick="setPrioridad('Alta')" id="prio-alta" class="btn btn-sm flex-grow-1 fw-bold btn-outline-secondary">Alta / Urgente</button>
+          </div>
+
+          <!-- Nota general -->
+          <input
+            id="general-note-input"
+            type="text"
+            class="form-control form-control-sm bg-light mb-3"
+            placeholder="Nota general para cocina/bar (ej. todo junto, primero bebidas)"
+          />
+
+          <!-- Total y botón de enviar -->
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <div>
+              <small class="text-muted fw-semibold d-block lh-1">Total a confirmar</small>
+              <span id="modal-total-price" class="h4 fw-extrabold text-ocean mb-0">S/ 0.00</span>
+            </div>
+            <button
+              type="button"
+              onclick="enviarComanda()"
+              id="send-order-btn"
+              class="btn btn-wine text-white fw-bold px-3 py-2 rounded-3 shadow-sm d-flex align-items-center gap-2"
+              style="background-color: #e60000; border-color: #e60000; color: #ffffff;"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Enviar a Cocina y Bar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: NOTAS Y MODIFICADORES POR PLATO O BEBIDA
+       ===================================================================== -->
+  <div class="modal fade" id="noteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header bg-ocean text-white rounded-top-4">
+          <div>
+            <small class="text-white-50 text-uppercase fw-bold d-block lh-1" style="font-size: 0.65rem;">Notas para cocina / bar</small>
+            <h5 id="note-modal-item-name" class="modal-title fw-bold mb-0">Ceviche Clásico</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-3">
+          <p class="small text-muted fw-semibold mb-2">Modificadores rápidos:</p>
+          <div id="quick-modifiers-container" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+          <label for="note-modal-textarea" class="form-label small fw-bold text-ocean">Nota adicional (texto libre):</label>
+          <textarea
+            id="note-modal-textarea"
+            rows="2"
+            class="form-control bg-light"
+            placeholder="Ej. sin culantro, aparte el ají, con bastante limón..."
+          ></textarea>
+        </div>
+        <div class="modal-footer bg-light rounded-bottom-4">
+          <button type="button" onclick="limpiarNotaActual()" class="btn btn-outline-secondary fw-semibold rounded-3">
+            Limpiar
+          </button>
+          <button type="button" onclick="guardarNotaProducto()" class="btn btn-wine fw-bold px-4 rounded-3">
+            Guardar Nota
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: CONFIRMAR ELIMINACIÓN DE COMANDA(S)
+       ===================================================================== -->
+  <div class="modal fade" id="confirmClearHistoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header bg-ocean text-white rounded-top-4 py-2 px-3">
+          <h6 class="modal-title fw-bold mb-0">
+            <i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>Confirmar eliminación
+          </h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center p-3">
+          <p class="small fw-semibold text-ocean mb-0">
+            ¿Estás seguro de que deseas eliminar todas las comandas del historial?
+          </p>
+        </div>
+        <div class="modal-footer bg-light rounded-bottom-4 justify-content-center gap-2 py-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3 rounded-3" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="button" onclick="confirmarLimpiarHistorial()" class="btn btn-sm btn-danger fw-bold px-3 rounded-3">
+            Sí, eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: CONFIRMAR CIERRE DE SESIÓN
+       ===================================================================== -->
+  <div class="modal fade" id="confirmLogoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header bg-ocean text-white rounded-top-4 py-2 px-3">
+          <h6 class="modal-title fw-bold mb-0">
+            <i class="fa-solid fa-right-from-bracket text-warning me-2"></i>Cerrar sesión
+          </h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center p-3">
+          <p class="small fw-semibold text-ocean mb-0">
+            ¿Estás seguro de que deseas cerrar sesión?
+          </p>
+        </div>
+        <div class="modal-footer bg-light rounded-bottom-4 justify-content-center gap-2 py-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3 rounded-3" data-bs-dismiss="modal">
+            Cancelar
+          </button>
+          <button type="button" onclick="confirmarCerrarSesionMesero()" class="btn btn-sm btn-danger fw-bold px-3 rounded-3">
+            Sí, cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lógica JavaScript de la Comandera -->
+  <script src="comandera.js"></script>
+</body>
+</html>
